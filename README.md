@@ -4,7 +4,10 @@ Jetson Nano에서 ROS2 Humble(Docker)로 실내 맵을 만들고, 그 맵 위에
 
 이 레포는 2026-06-22 최종 발표 시점에 차량에서 돌던 코드와 설정을 백업본에서 정리한 것입니다. 코드는 실차에서 쓰던 그대로 두었고, 알려진 문제는 아래 "한계"에 적었습니다.
 
-<!-- TODO(정선우): 역할 분담 한 줄 확인 후 채우기 -->
+**팀**: 2인 (정선우 팀장, 김현동)
+- 정선우: SLAM·AMCL·오도메트리(`encoder_odom_node`), Stanley 웨이포인트 주행 노드, Jetson↔TC275 CAN 연동, 시스템 통합
+- 김현동: 신호등 카메라 인식(`src/traffic_light/`)
+- 공동: TC275 펌웨어(구동 속도 제어, 서보 조향)
 
 ![map3](docs/img/map3.png)
 
@@ -40,6 +43,7 @@ src/
     cmd_vel_to_can.py                 Nav2 사용 시 /cmd_vel → CAN 변환 (제자리 회전 → 저속 전진 회전)
   tools/                              웨이포인트 기록(RViz 클릭 / 주행 궤적), yaw 소스 비교용 로거
   tests/                              장애물 정지, 주차 테스트 노드
+  traffic_light/traffic_light.py      신호등 인식 → /traffic_state (담당: 김현동)
   my_robot_bringup/, my_robot_description/   bringup launch, URDF
 config/   slam.yaml, nav2_params.yaml, ekf.yaml(최종 미사용)
 maps/     map3 (0.05m/cell), map4 (0.03m/cell)
